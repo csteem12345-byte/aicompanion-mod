@@ -45,7 +45,7 @@ public class AICompanionMod implements ModInitializer {
                     CompanionEntity c = COMPANION.create(w);
                     c.refreshPositionAndAngles(p.getX(), p.getY(), p.getZ(), p.getYaw(), 0);
                     c.setOwner(p);
-                    c.initEquipment(w.random, w.getLocalDifficulty(p.getBlockPos()));
+                    c.equipStack(net.minecraft.entity.EquipmentSlot.MAINHAND, new net.minecraft.item.ItemStack(net.minecraft.item.Items.IRON_SWORD));
                     w.spawnEntity(c);
                     ctx.getSource().sendFeedback(() -> Text.literal("Компаньон появился. Напиши в чат его имя + сообщение."), false);
                     return 1;
@@ -82,7 +82,7 @@ public class AICompanionMod implements ModInitializer {
             String name = CompanionConfig.get().companionName;
             if (!text.toLowerCase().startsWith(name.toLowerCase())) return;
             ServerWorld w = sender.getServerWorld();
-            List<CompanionEntity> mine = w.getEntitiesByType(COMPANION, c -> sender.getUuid().equals(c.getOwnerId()));
+            List<? extends CompanionEntity> mine = w.getEntitiesByType(COMPANION, c -> sender.getUuid().equals(c.getOwnerId()));
             if (mine.isEmpty()) return;
             CompanionEntity c = mine.get(0);
 
